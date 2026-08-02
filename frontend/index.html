@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>YouSys Hub</title>
+</head>
+<body style="font-family: Arial; max-width: 600px; margin: auto;">
+
+  <h1>YouSys Hub - Tickets</h1>
+
+  <h3>Criar Ticket</h3>
+
+  <input id="title" placeholder="Título"><br><br>
+  <textarea id="description" placeholder="Descrição"></textarea><br><br>
+  <button onclick="createTicket()">Enviar</button>
+
+  <hr>
+
+  <h3>Tickets</h3>
+  <button onclick="loadTickets()">Atualizar lista</button>
+
+  <ul id="list"></ul>
+
+<script>
+async function createTicket() {
+  const title = document.getElementById("title").value;
+  const description = document.getElementById("description").value;
+
+  await fetch("http://192.168.1.107:5000/ticket", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, description })
+  });
+
+  loadTickets();
+}
+
+async function loadTickets() {
+  const res = await fetch("http://192.168.1.107:5000/tickets");
+  const data = await res.json();
+
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  data.forEach(t => {
+    const li = document.createElement("li");
+    li.innerText = `${t.id} - ${t.title}: ${t.description}`;
+    list.appendChild(li);
+  });
+}
+</script>
+
+</body>
+</html>
