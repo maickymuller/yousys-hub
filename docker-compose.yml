@@ -3,11 +3,13 @@ version: "3.8"
 services:
   api:
     build: .
+    restart: unless-stopped
     ports:
       - "5000:5000"
 
   frontend:
     image: nginx:alpine
+    restart: unless-stopped
     ports:
       - "8081:80"
     volumes:

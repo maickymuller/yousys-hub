@@ -1,14 +1,16 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-CORS(app)
 
 app = Flask(__name__)
+CORS(app)
 
 tickets = []
+
 
 @app.route("/")
 def home():
     return {"status": "YouSys Hub API online"}
+
 
 @app.route("/ticket", methods=["POST"])
 def create_ticket():
@@ -24,9 +26,11 @@ def create_ticket():
 
     return jsonify(ticket)
 
+
 @app.route("/tickets", methods=["GET"])
 def get_tickets():
     return jsonify(tickets)
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
